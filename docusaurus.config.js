@@ -61,18 +61,85 @@ const config = {
         logo: {
           alt: 'Robotics Book Logo',
           src: 'img/logo.svg',
+          width: 40,
+          height: 40,
         },
         items: [
           {
             type: 'docSidebar',
             sidebarId: 'tutorialSidebar',
             position: 'left',
-            label: 'Docs',
+            label: 'Documentation',
+          },
+          {
+            type: 'dropdown',
+            label: 'Chapters',
+            position: 'left',
+            items: [
+              {
+                label: 'Introduction to AI & Robotics',
+                to: '/docs/introduction-to-ai-robotics',
+              },
+              {
+                label: 'Physical AI Concepts',
+                to: '/docs/physical-ai-concepts',
+              },
+              {
+                label: 'Humanoid Robotics',
+                to: '/docs/humanoid-robotics-overview',
+              },
+            ],
+          },
+          {
+            href: 'https://github.com/sami00712?tab=repositories',
+            label: 'GitHub',
+            position: 'right',
           },
         ],
       },
       footer: {
         style: 'dark',
+        links: [
+          {
+            title: 'Documentation',
+            items: [
+              {
+                label: 'Introduction to AI & Robotics',
+                to: '/docs/introduction-to-ai-robotics',
+              },
+              {
+                label: 'Physical AI Concepts',
+                to: '/docs/physical-ai-concepts',
+              },
+              {
+                label: 'Humanoid Robotics',
+                to: '/docs/humanoid-robotics-overview',
+              },
+            ],
+          },
+          {
+            title: 'Quick Links',
+            items: [
+              {
+                label: 'Home',
+                to: '/',
+              },
+              {
+                label: 'Documentation',
+                to: '/docs/introduction-to-ai-robotics',
+              },
+            ],
+          },
+          {
+            title: 'Resources',
+            items: [
+              {
+                label: 'GitHub',
+                href: 'https://github.com/sami00712?tab=repositories',
+              },
+            ],
+          },
+        ],
         copyright: `Copyright © ${new Date().getFullYear()} Robotics Book. Built with Docusaurus.`,
       },
       prism: {
