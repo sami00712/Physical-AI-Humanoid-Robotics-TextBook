@@ -8,7 +8,7 @@ const FloatingChatWidget = () => {
   const [input, setInput] = useState('');
 
   const bookId = "46d7623f-a38d-4150-a3f4-bd424692d0af";
-  const backendUrl = "http://127.0.0.1:8000/query";  // بعد میں deployed URL سے بدل دینا
+  const backendUrl = "https://physical-ai-humanoid-robotics-textbook-production-1b9e.up.railway.app/query";  // بعد میں deployed URL سے بدل دینا
 
   const sendMessage = async () => {
     if (!input.trim()) return;
