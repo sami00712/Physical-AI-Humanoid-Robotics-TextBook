@@ -1,0 +1,214 @@
+openapi: 3.0.0
+info:
+  title: RAG Chatbot Query API
+  description: API for querying book content using RAG system
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+    description: Production server
+  - url: https://staging-api.example.com
+    description: Staging server
+
+paths:
+  /query:
+    post:
+      summary: General book content query
+      description: Submit a question about the book content for general knowledge retrieval
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralQueryRequest'
+      responses:
+        '200':
+          description: Successful response with answer based on book content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /query-selected-text:
+    post:
+      summary: Selected text query
+      description: Submit a question specifically about user-selected text from the book
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SelectedTextQueryRequest'
+      responses:
+        '200':
+          description: Successful response with answer based only on selected text
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /health:
+    get:
+      summary: Health check
+      description: Check if the API is operational
+      responses:
+        '200':
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "healthy"
+                  timestamp:
+                    type: string
+                    format: date-time
+                    example: "2025-12-14T10:00:00Z"
+
+components:
+  schemas:
+    GeneralQueryRequest:
+      type: object
+      required:
+        - query
+        - book_id
+      properties:
+        query:
+          type: string
+          description: The question to ask about the book content
+          example: "What are the main themes in this book?"
+          minLength: 10
+          maxLength: 1000
+        book_id:
+          type: string
+          description: The ID of the book to query
+          format: uuid
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        session_id:
+          type: string
+          description: Optional session identifier for conversation context
+          example: "sess_12345"
+          nullable: true
+
+    SelectedTextQueryRequest:
+      type: object
+      required:
+        - query
+        - selected_text
+        - book_id
+      properties:
+        query:
+          type: string
+          description: The question to ask about the selected text
+          example: "Explain this concept in simpler terms"
+          minLength: 10
+          maxLength: 1000
+        selected_text:
+          type: string
+          description: The text that was selected/highlighted by the user
+          example: "The concept of machine learning involves training algorithms on data..."
+          minLength: 10
+          maxLength: 5000
+        book_id:
+          type: string
+          description: The ID of the book to query
+          format: uuid
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        session_id:
+          type: string
+          description: Optional session identifier for conversation context
+          example: "sess_12345"
+          nullable: true
+
+    QueryResponse:
+      type: object
+      required:
+        - id
+        - answer
+        - confidence_score
+        - processing_time_ms
+      properties:
+        id:
+          type: string
+          description: Unique identifier for this response
+          format: uuid
+          example: "response_12345"
+        answer:
+          type: string
+          description: The AI-generated answer to the query
+          example: "The main themes in this book include artificial intelligence, robotics, and human interaction..."
+        confidence_score:
+          type: number
+          description: Confidence level of the response (0.0-1.0)
+          minimum: 0.0
+          maximum: 1.0
+          example: 0.85
+        processing_time_ms:
+          type: integer
+          description: Time taken to process the query in milliseconds
+          example: 1250
+        sources:
+          type: array
+          description: List of content chunk IDs used to generate the response (empty for selected text queries)
+          items:
+            type: string
+            format: uuid
+            example: "chunk_12345"
+          nullable: true
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Error code
+          example: "INVALID_QUERY"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "Query must be between 10 and 1000 characters"
+        details:
+          type: object
+          description: Additional error details (optional)
+          example: {"field": "query", "value": "too short"}
+          nullable: true

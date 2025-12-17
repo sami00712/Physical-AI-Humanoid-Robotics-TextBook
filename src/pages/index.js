@@ -5,6 +5,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import HomepageFeatures from '../components/HomepageFeatures';
 
+
 import styles from './index.module.css';
 
 function HomepageHeader() {
@@ -36,6 +37,7 @@ export default function Home() {
       <main>
         <HomepageFeatures />
       </main>
+      
     </Layout>
   );
 }

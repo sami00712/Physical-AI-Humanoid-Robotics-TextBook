@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physical AI Chatbot</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f4f6f9; }
+    #chatbot-container { max-width: 400px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); overflow: hidden; }
+    #header { background: #007bff; color: white; padding: 15px; text-align: center; }
+    #messages { height: 400px; overflow-y: auto; padding: 10px; }
+    .message { padding: 10px; margin: 8px; border-radius: 12px; max-width: 80%; }
+    .bot { background: #e9ecef; align-self: flex-start; }
+    .user { background: #007bff; color: white; align-self: flex-end; margin-left: auto; }
+    #input-area { display: flex; padding: 10px; }
+    input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 20px; }
+    button { margin-left: 10px; padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 20px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="chatbot-container">
+    <div id="header">Ask about the Book</div>
+    <div id="messages">
+      <div class="message bot">Hello! Ask me anything from the Physical AI and Humanoid Robotics book.</div>
+    </div>
+    <div id="input-area">
+      <input type="text" id="user-input" placeholder="Type your question...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    // یہ بعد میں backend سے کنکٹ کریں گے
+    function sendMessage() {
+      alert("Chatbot widget ready! Connect to backend in production.");
+    }
+  </script>
+</body>
+</html>
